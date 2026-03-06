@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>बुजुर्गों के लिए घुटने की देखभाल</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #FAFAF7; font-family: 'Noto Serif Devanagari', serif; }
+    :root { --base: 18px; }
+    button { font-family: 'Noto Sans Devanagari', sans-serif; }
+    ::-webkit-scrollbar { height: 4px; width: 4px; }
+    ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState } = React;
+
+const categories = [
+  {
+    id: "seated", icon: "🪑", label: "कुर्सी पर व्यायाम",
+    color: "#2E7D6E", bg: "#E8F5F2",
+    description: "कुर्सी के सहारे सुरक्षित व्यायाम — गिरने का कोई खतरा नहीं",
+    exercises: [
+      {
+        name: "घुटना सीधा करना", hindiName: "Seated Knee Extension",
+        benefit: "जांघ की मांसपेशियाँ मजबूत होती हैं, घुटने को सहारा मिलता है",
+        steps: ["कुर्सी पर सीधे बैठें, दोनों पैर जमीन पर सपाट रखें।","धीरे-धीरे दाहिना पैर सीधा करें जब तक वह जमीन के समानांतर न हो जाए।","5 सेकंड तक रोकें, जांघ की मांसपेशी को हल्के से दबाएं।","धीरे-धीरे नीचे लाएं। दोनों पैरों से 10 बार दोहराएं।"],
+        reps: "10 बार × 2 सेट", frequency: "प्रतिदिन",
+        tip: "घुटने के नीचे मुड़ा हुआ तौलिया रखने से आराम मिलता है।", reverse: true,
+        youtubeSearch: "कुर्सी पर घुटने की एक्सरसाइज बुजुर्ग knee extension chair hindi",
+        channelHint: "खोजें: घुटने की एक्सरसाइज कुर्सी पर | YouTube हिंदी",
+      },
+      {
+        name: "एड़ी खिसकाना", hindiName: "Seated Heel Slides",
+        benefit: "घुटने की जकड़न दूर होती है, लचीलापन बढ़ता है",
+        steps: ["कुर्सी के किनारे पर बैठें, दोनों पैर आगे सीधे रखें।","दाहिनी एड़ी को धीरे-धीरे कुर्सी के पैरों की ओर खिसकाएं।","घुटने में हल्का खिंचाव महसूस करें — दर्द होने पर रोकें।","3 सेकंड रुकें, फिर वापस लाएं। दोनों पैरों से 10 बार करें।"],
+        reps: "10 बार × 2 सेट", frequency: "प्रतिदिन",
+        tip: "मोजे पहनकर चिकने फर्श पर करने से आसानी होती है।", reverse: true,
+        youtubeSearch: "घुटने का दर्द एड़ी खिसकाना heel slide exercise Hindi seniors",
+        channelHint: "खोजें: घुटने की जकड़न के लिए एक्सरसाइज | YouTube हिंदी",
+      },
+      {
+        name: "टखने की पम्पिंग", hindiName: "Seated Ankle Pumps",
+        benefit: "रक्त संचार बेहतर होता है, सूजन व जलन कम होती है",
+        steps: ["कुर्सी पर आराम से बैठें, पैर जमीन पर सपाट रखें।","अपनी उंगलियाँ छत की ओर उठाएं, फिर नीचे दबाएं।","धीमी, लयबद्ध गति से पम्पिंग जारी रखें।","बिना रुके 1 से 2 मिनट तक करते रहें।"],
+        reps: "2 मिनट लगातार", frequency: "दिन में 3 बार",
+        tip: "टीवी देखते या पढ़ते समय भी यह व्यायाम किया जा सकता है।", reverse: false,
+        youtubeSearch: "घुटने की सूजन कम करने के लिए टखने व्यायाम ankle pump Hindi elderly",
+        channelHint: "खोजें: घुटने की सूजन एक्सरसाइज हिंदी | YouTube",
+      },
+      {
+        name: "घुटना घुमाना", hindiName: "Seated Knee Circles",
+        benefit: "घुटने के जोड़ में चिकनाई आती है, जकड़न कम होती है",
+        steps: ["दाहिनी एड़ी को धीरे से बाईं जांघ पर रखें।","एक हाथ से एड़ी और दूसरे से घुटना पकड़ें।","छोटे-छोटे गोले बनाते हुए घुमाएं — 5 बार दाईं, 5 बार बाईं ओर।","दूसरे पैर से दोहराएं।"],
+        reps: "5 बार प्रत्येक दिशा में", frequency: "दिन में दो बार",
+        tip: "जबरदस्ती न करें — केवल आरामदायक सीमा में ही घुमाएं।", reverse: true,
+        youtubeSearch: "घुटने का दर्द जोड़ों की जकड़न एक्सरसाइज बुजुर्ग Hindi knee circle",
+        channelHint: "खोजें: घुटने की जकड़न दूर करें हिंदी | YouTube",
+      },
+    ],
+  },
+  {
+    id: "standing", icon: "🧍", label: "खड़े होकर व्यायाम",
+    color: "#5B4FCF", bg: "#EEECFB",
+    description: "दीवार या कुर्सी के सहारे हल्के खड़े व्यायाम — पूरी तरह सुरक्षित",
+    exercises: [
+      {
+        name: "दीवार के सहारे बैठना", hindiName: "Wall Sit (Micro Squat)",
+        benefit: "जांघ व नितंब की मांसपेशियाँ मजबूत होती हैं, घुटने पर दबाव नहीं पड़ता",
+        steps: ["दीवार से पीठ सटाकर खड़े हों, पैर 30 सेमी आगे रखें।","धीरे-धीरे केवल 20–30° तक नीचे खिसकें।","5 से 10 सेकंड रोकें। 90° से नीचे कभी न जाएं।","एड़ी से दबाकर ऊपर आएं। 8 बार दोहराएं।"],
+        reps: "8 बार × 2 सेट", frequency: "एक दिन छोड़कर",
+        tip: "यदि कठिन लगे तो केवल खिसकने की क्रिया भी फायदेमंद है।", reverse: true,
+        youtubeSearch: "दीवार स्क्वाट घुटने दर्द बुजुर्ग wall sit exercise Hindi seniors knee",
+        channelHint: "खोजें: दीवार के सहारे एक्सरसाइज हिंदी | YouTube",
+      },
+      {
+        name: "पंजों के बल उठना", hindiName: "Standing Calf Raises",
+        benefit: "पिंडलियाँ मजबूत होती हैं, घुटने का भार कम होता है",
+        steps: ["कुर्सी के पीछे खड़े हों, हल्के से पकड़ें।","धीरे-धीरे पंजों के बल उठें, 3 सेकंड रोकें।","बहुत धीरे-धीरे (4 सेकंड में) नीचे आएं।","12 बार दोहराएं।"],
+        reps: "12 बार × 2 सेट", frequency: "प्रतिदिन",
+        tip: "धीरे-धीरे नीचे आना ही सबसे महत्वपूर्ण है — इससे मांसपेशियाँ बनती हैं।", reverse: false,
+        youtubeSearch: "calf raise exercise Hindi घुटने दर्द पंजे की एक्सरसाइज बुजुर्ग",
+        channelHint: "खोजें: पंजों की एक्सरसाइज घुटने हिंदी | YouTube",
+      },
+      {
+        name: "पैर बगल में उठाना", hindiName: "Side Leg Raise",
+        benefit: "कूल्हे की मांसपेशियाँ मजबूत होती हैं, घुटने पर बगल का दबाव कम होता है",
+        steps: ["कुर्सी का पिछला हिस्सा पकड़कर खड़े हों।","दोनों पैर सीधे रखते हुए दाहिना पैर धीरे से बगल में उठाएं — लगभग 30 सेमी।","2 सेकंड रोकें, धीरे-धीरे नीचे लाएं।","कूल्हे को झुकाए बिना दोनों तरफ से 10 बार करें।"],
+        reps: "10 बार × 2 सेट", frequency: "प्रतिदिन",
+        tip: "कल्पना करें कि बगल की दीवार को छूने की कोशिश कर रहे हैं।", reverse: true,
+        youtubeSearch: "side leg raise exercise Hindi बुजुर्ग घुटने दर्द पैर उठाना",
+        channelHint: "खोजें: पैर उठाने की एक्सरसाइज हिंदी | YouTube",
+      },
+      {
+        name: "जगह पर मार्च करना", hindiName: "Marching in Place",
+        benefit: "रक्त संचार बढ़ता है, घुटने का जोड़ धीरे-धीरे गर्म होता है",
+        steps: ["दीवार या कुर्सी पकड़कर खड़े हों।","दाहिना घुटना धीरे से कूल्हे तक उठाएं (जितना हो सके)।","नीचे रखें और बाया घुटना उठाएं।","धीरे-धीरे 1 से 2 मिनट तक मार्च करें।"],
+        reps: "1 से 2 मिनट", frequency: "प्रतिदिन वार्म-अप के रूप में",
+        tip: "हर व्यायाम से पहले यह जरूर करें — यह सबसे पहला कदम है।", reverse: false,
+        youtubeSearch: "जगह पर चलना बुजुर्ग घुटने गर्माहट Hindi marching warm up seniors",
+        channelHint: "खोजें: जगह पर मार्च घुटने हिंदी | YouTube",
+      },
+    ],
+  },
+  {
+    id: "yoga", icon: "🧘", label: "सौम्य योगासन",
+    color: "#C0573B", bg: "#FBF0ED",
+    description: "80+ आयु के लिए अनुकूलित योगासन — कुर्सी या मुलायम चटाई पर",
+    exercises: [
+      {
+        name: "वीरासन (संशोधित)", hindiName: "Virasana — Modified Hero Pose",
+        benefit: "घुटने के स्नायुबंधन में खिंचाव, लचीलापन धीरे-धीरे बढ़ता है",
+        steps: ["कुर्सी या मोटे कंबल पर बैठें, पैर कूल्हों से थोड़े चौड़े रखें।","दोनों हाथ जांघों पर रखें और सीधे बैठें।","गहरी सांस लें — 4 गिनती में अंदर, 6 गिनती में बाहर।","30 से 60 सेकंड रुकें।"],
+        reps: "30 से 60 सेकंड", frequency: "दिन में दो बार",
+        tip: "घुटने पर कभी जोर न डालें — आसन की ऊंचाई बढ़ाने के लिए मोटा कंबल लगाएं।", reverse: false,
+        youtubeSearch: "वीरासन घुटने दर्द योग बुजुर्ग Virasana Hindi knee pain relief seniors",
+        channelHint: "खोजें: घुटने के लिए योग हिंदी बुजुर्ग | YouTube",
+      },
+      {
+        name: "ताड़ासन", hindiName: "Tadasana — Mountain Pose",
+        benefit: "मुद्रा सुधरती है, घुटने पर असमान भार कम होता है",
+        steps: ["दीवार के पास सहारे के लिए खड़े हों, पैर कूल्हे जितने चौड़े रखें।","पैर की उंगलियाँ धीरे से उठाएं, फैलाएं और वापस रखें।","जांघें हल्की कस लें, सीना उठाएं, कंधे ढीले रखें।","30 सेकंड रुकें, सामान्य श्वास लेते रहें।"],
+        reps: "30 से 60 सेकंड", frequency: "प्रतिदिन",
+        tip: "कल्पना करें कि सिर के ऊपर से एक धागा आपको ऊपर खींच रहा है।", reverse: false,
+        youtubeSearch: "ताड़ासन योग घुटने दर्द बुजुर्ग Tadasana Hindi yoga seniors knee pain",
+        channelHint: "खोजें: ताड़ासन कैसे करें हिंदी | YouTube",
+      },
+      {
+        name: "सुखासन और घुटने की मालिश", hindiName: "Sukhasana with Knee Massage",
+        benefit: "श्लेष द्रव का प्रवाह बेहतर, सूजन कम होती है",
+        steps: ["कुर्सी पर या आलती-पालती लगाकर आराम से बैठें।","दोनों हथेलियाँ दाहिने घुटने के चारों ओर रखें।","गोल-गोल धीरे से मालिश करें 1 मिनट तक — गर्माहट से राहत मिलती है।","बाएं घुटने पर दोहराएं।"],
+        reps: "प्रत्येक घुटने पर 1 मिनट", frequency: "सुबह और शाम",
+        tip: "गर्म तिल या नारियल तेल से मालिश करने पर और भी अच्छे परिणाम मिलते हैं।", reverse: true,
+        youtubeSearch: "घुटने की मालिश तेल से बुजुर्ग knee massage Hindi oil seniors pain",
+        channelHint: "खोजें: घुटने की मालिश कैसे करें हिंदी | YouTube",
+      },
+      {
+        name: "विपरीत करणी", hindiName: "Legs Up the Wall — Viparita Karani",
+        benefit: "सूजन और जलन को उल्टा करता है — बुजुर्गों के लिए बेहद शक्तिशाली",
+        steps: ["दीवार के पास चटाई या कालीन पर बैठें।","धीरे-धीरे दोनों पैर दीवार पर ऊपर उठाएं और लेट जाएं।","भुजाएं बगल में ढीली छोड़ें। आंखें बंद करें।","5 से 10 मिनट तक रहें। धीरे-धीरे सांस लें।"],
+        reps: "5 से 10 मिनट", frequency: "प्रतिदिन — विशेषकर शाम को",
+        tip: "कूल्हे के नीचे मुड़ा हुआ कंबल और सिर के नीचे तकिया लगाएं।", reverse: false,
+        youtubeSearch: "विपरीत करणी योग सूजन घुटने बुजुर्ग Viparita Karani Hindi knee swelling",
+        channelHint: "खोजें: विपरीत करणी घुटने दर्द हिंदी | YouTube",
+      },
+      {
+        name: "पवनमुक्तासन", hindiName: "Pawanmuktasana — Wind-Relieving Pose",
+        benefit: "घुटने के जोड़ पर दबाव कम होता है, रक्त संचार बेहतर होता है",
+        steps: ["चटाई पर पीठ के बल सीधे लेटें।","दाहिना घुटना धीरे-धीरे सीने की ओर लाएं।","दोनों हाथों से धीरे से दबाएं। 20 सेकंड रोकें।","छोड़ें, बाएं घुटने से दोहराएं। फिर दोनों एक साथ करें।"],
+        reps: "प्रत्येक तरफ 3 बार", frequency: "प्रतिदिन — सुबह सबसे अच्छा",
+        tip: "कभी झटका न दें — सभी हरकतें बहते पानी की तरह धीमी होनी चाहिए।", reverse: true,
+        youtubeSearch: "पवनमुक्तासन घुटने जोड़ों का दर्द बुजुर्ग Pawanmuktasana Hindi seniors",
+        channelHint: "खोजें: पवनमुक्तासन विधि लाभ हिंदी | YouTube",
+      },
+    ],
+  },
+  {
+    id: "antiinflam", icon: "🌿", label: "सूजन-रोधी उपाय",
+    color: "#2D7A3E", bg: "#E9F5EC",
+    description: "जीवनशैली और आहार की आदतें जो व्यायाम के साथ मिलकर काम करती हैं",
+    exercises: [
+      {
+        name: "हल्दी वाला दूध", hindiName: "Turmeric Milk — Golden Milk",
+        benefit: "हल्दी में करक्यूमिन एक शक्तिशाली प्राकृतिक सूजन-रोधी तत्व है",
+        steps: ["1 कप दूध गर्म करें (गाय का या बादाम का दूध)।","½ चम्मच हल्दी पाउडर, एक चुटकी काली मिर्च और शहद मिलाएं।","अच्छी तरह हिलाएं और धीरे-धीरे पिएं।","हर रात सोने से पहले पिएं।"],
+        reps: "हर रात 1 कप", frequency: "प्रतिदिन",
+        tip: "काली मिर्च करक्यूमिन के अवशोषण को 2000% तक बढ़ा देती है।", reverse: false,
+        youtubeSearch: "हल्दी दूध घुटने दर्द जोड़ों के लिए turmeric milk Hindi knee joints benefits",
+        channelHint: "खोजें: हल्दी दूध फायदे घुटने हिंदी | YouTube",
+      },
+      {
+        name: "ठंडी / गर्म सिकाई", hindiName: "Cold / Warm Compress Rotation",
+        benefit: "ठंड से सूजन और गर्म से जकड़न कम होती है",
+        steps: ["सुबह की जकड़न के लिए: गर्म तौलिया या हीटिंग पैड 10-15 मिनट लगाएं।","सूजन के बाद: कपड़े में लपेटा बर्फ का पैक 10-12 मिनट लगाएं।","बर्फ को सीधे त्वचा पर कभी न लगाएं।","एक बार में 15 मिनट से ज्यादा न करें।"],
+        reps: "जरूरत अनुसार", frequency: "दिन में 3 बार तक",
+        tip: "गर्म और ठंडी सिकाई बारी-बारी से करने से रक्त संचार काफी बेहतर होता है।", reverse: false,
+        youtubeSearch: "घुटने की गरम ठंडी सिकाई सूजन दर्द warm cold compress Hindi knee treatment",
+        channelHint: "खोजें: घुटने की सिकाई कैसे करें हिंदी | YouTube",
+      },
+      {
+        name: "घुटना-अनुकूल चलने की योजना", hindiName: "Knee-Friendly Walking Plan",
+        benefit: "कम प्रभाव वाला व्यायाम जो उपास्थि को पुनर्जीवित करता है",
+        steps: ["समतल, मुलायम सतह पर चलें (घास, कालीन, ट्रैक)।","कुशनदार तलवों वाले सहारेदार जूते पहनें।","5 से 10 मिनट से शुरू करें, हर हफ्ते धीरे-धीरे बढ़ाएं।","तेज दर्द हो तो रोकें — हल्की थकान ठीक है।"],
+        reps: "5 से 15 मिनट", frequency: "सप्ताह में 5 दिन",
+        tip: "तैराकी और पानी में चलना और भी सौम्य है — नजदीकी तालाब या पूल पर विचार करें।", reverse: false,
+        youtubeSearch: "घुटने दर्द चलना फिरना बुजुर्ग walking Hindi knee pain elderly tips",
+        channelHint: "खोजें: बुजुर्गों के लिए चलना घुटने हिंदी | YouTube",
+      },
+      {
+        name: "ओमेगा-3 युक्त आहार", hindiName: "Omega-3 Rich Diet",
+        benefit: "मछली का तेल और बीज जोड़ों की सूजन को अंदर से कम करते हैं",
+        steps: ["सप्ताह में 2-3 बार वसायुक्त मछली (सालमन, सार्डिन, मैकेरल) लें।","सुबह के दलिया में अलसी या चिया बीज मिलाएं।","प्रतिदिन एक मुट्ठी अखरोट खाएं।","मछली के तेल का पूरक लेने से पहले डॉक्टर से परामर्श लें।"],
+        reps: "चलती रहने वाली आदत", frequency: "प्रतिदिन",
+        tip: "तला हुआ खाना, चीनी और प्रसंस्कृत नाश्ता न खाएं — ये सूजन बढ़ाते हैं।", reverse: false,
+        youtubeSearch: "ओमेगा 3 घुटने जोड़ों का दर्द आहार Hindi omega 3 foods knee joint pain",
+        channelHint: "खोजें: जोड़ों के दर्द में क्या खाएं हिंदी | YouTube",
+      },
+    ],
+  },
+];
+
+const warnings = [
+  "कोई भी नया व्यायाम शुरू करने से पहले अपने डॉक्टर से जरूर सलाह लें।",
+  "तेज, चुभने वाला या अचानक दर्द हो तो तुरंत रोकें।",
+  "वार्म-अप (टखने की पम्पिंग + जगह पर मार्च) कभी न छोड़ें।",
+  "पर्याप्त पानी पिएं — जोड़ों को चिकना रहने के लिए पानी जरूरी है।",
+  "धैर्य रखें: सौम्य व्यायाम के परिणाम 4 से 8 सप्ताह में दिखते हैं।",
+];
+
+const YTIcon = () => (
+  <svg width="22" height="16" viewBox="0 0 22 16" fill="none">
+    <rect width="22" height="16" rx="3" fill="#FF0000"/>
+    <path d="M8.5 4.5L15.5 8L8.5 11.5V4.5Z" fill="white"/>
+  </svg>
+);
+
+function YouTubeCard({ exercise, catColor }) {
+  const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(exercise.youtubeSearch)}&hl=hi`;
+  return (
+    <div style={{ background:"#111", border:"1px solid #333", borderRadius:12, overflow:"hidden", marginTop:18 }}>
+      <div style={{ background:"#FF0000", padding:"9px 16px", display:"flex", alignItems:"center", gap:8 }}>
+        <YTIcon />
+        <span style={{ color:"#fff", fontWeight:700, fontSize:15, fontFamily:"'Noto Sans Devanagari',sans-serif" }}>
+          YouTube — हिंदी वीडियो देखें
+        </span>
+      </div>
+      <div onClick={() => window.open(url,"_blank")} style={{
+        background:"linear-gradient(135deg,#1c1c1c,#2a2a2a)",
+        padding:"26px 16px", display:"flex", flexDirection:"column",
+        alignItems:"center", gap:14, cursor:"pointer", minHeight:120,
+        justifyContent:"center", position:"relative",
+      }}>
+        <div style={{ position:"absolute", top:10, right:14, fontSize:32, opacity:0.08 }}>🎬</div>
+        <div style={{
+          width:64, height:64, borderRadius:"50%",
+          background:"rgba(255,0,0,0.85)",
+          display:"flex", alignItems:"center", justifyContent:"center",
+          boxShadow:"0 4px 20px rgba(255,0,0,0.5)",
+        }}>
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="white">
+            <path d="M8 5L21 13L8 21V5Z"/>
+          </svg>
+        </div>
+        <div style={{ textAlign:"center" }}>
+          <p style={{ margin:0, color:"#fff", fontWeight:700, fontSize:17, fontFamily:"'Noto Sans Devanagari',sans-serif" }}>
+            🎬 {exercise.name}
+          </p>
+          <p style={{ margin:"5px 0 0", color:"#bbb", fontSize:14, fontFamily:"'Noto Sans Devanagari',sans-serif" }}>
+            YouTube पर हिंदी में देखें और सीखें
+          </p>
+        </div>
+      </div>
+      <div style={{ background:"#1e1e1e", padding:"11px 16px", display:"flex", alignItems:"center", justifyContent:"space-between", gap:8, flexWrap:"wrap", borderTop:"1px solid #333" }}>
+        <p style={{ margin:0, fontSize:13, color:"#888", fontFamily:"'Noto Sans Devanagari',sans-serif", flex:1 }}>
+          🔍 {exercise.channelHint}
+        </p>
+        <button onClick={() => window.open(url,"_blank")} style={{
+          background:"#FF0000", color:"#fff", border:"none",
+          padding:"9px 20px", borderRadius:24, fontSize:14,
+          fontWeight:700, cursor:"pointer",
+          fontFamily:"'Noto Sans Devanagari',sans-serif", whiteSpace:"nowrap",
+        }}>▶ YouTube पर देखें</button>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [activeCategory, setActiveCategory] = useState("seated");
+  const [expanded, setExpanded] = useState(null);
+  const cat = categories.find(c => c.id === activeCategory);
+
+  return (
+    <div style={{ fontFamily:"'Noto Serif Devanagari',serif", background:"#FAFAF7", minHeight:"100vh", color:"#1A1A1A" }}>
+
+      {/* HEADER */}
+      <div style={{ background:"linear-gradient(135deg,#1B5E4F,#2E7D6E,#4AA896)", padding:"44px 24px 36px", textAlign:"center" }}>
+        <div style={{ fontSize:56, marginBottom:10 }}>🦵</div>
+        <h1 style={{ color:"#fff", fontSize:"clamp(26px,6vw,42px)", fontWeight:800, margin:"0 0 10px", lineHeight:1.25 }}>
+          बुजुर्गों के लिए घुटने की देखभाल
+        </h1>
+        <p style={{ color:"#B2E0D9", fontSize:"clamp(15px,3.5vw,20px)", margin:0, maxWidth:580, marginInline:"auto", lineHeight:1.6 }}>
+          80+ आयु के बुजुर्गों के लिए सौम्य योग और व्यायाम · दर्द कम करें · सूजन दूर करें · घुटना प्रत्यारोपण से बचें
+        </p>
+        <div style={{ display:"flex", gap:10, justifyContent:"center", flexWrap:"wrap", marginTop:22 }}>
+          {["किसी उपकरण की जरूरत नहीं","कुर्सी के सहारे","🎬 हिंदी YouTube वीडियो","दैनिक दिनचर्या शामिल"].map(tag => (
+            <span key={tag} style={{ background:"rgba(255,255,255,0.18)", color:"#fff", fontSize:14, padding:"5px 14px", borderRadius:24, border:"1px solid rgba(255,255,255,0.35)", fontFamily:"'Noto Sans Devanagari',sans-serif" }}>{tag}</span>
+          ))}
+        </div>
+      </div>
+
+      {/* YOUTUBE BANNER */}
+      <div style={{ background:"#1a1a1a", padding:"12px 20px", display:"flex", alignItems:"center", gap:10, justifyContent:"center", flexWrap:"wrap" }}>
+        <YTIcon />
+        <p style={{ margin:0, color:"#fff", fontSize:15, fontFamily:"'Noto Sans Devanagari',sans-serif", fontWeight:600, textAlign:"center" }}>
+          हर एक्सरसाइज के साथ हिंदी YouTube वीडियो — एक्सरसाइज खोलें, वीडियो देखें, सीखें!
+        </p>
+      </div>
+
+      {/* SAFETY BANNER */}
+      <div style={{ background:"#FFF8E1", borderBottom:"2px solid #FFD54F", padding:"18px 22px" }}>
+        <div style={{ maxWidth:760, marginInline:"auto" }}>
+          <p style={{ margin:"0 0 12px", fontWeight:800, fontSize:18, color:"#E65100" }}>
+            ⚠️ सुरक्षा पहले — कृपया पहले यह पढ़ें
+          </p>
+          <div style={{ display:"flex", flexDirection:"column", gap:8 }}>
+            {warnings.map((w,i) => (
+              <p key={i} style={{ margin:0, fontSize:16, color:"#5D4037", display:"flex", gap:8, lineHeight:1.6, fontFamily:"'Noto Sans Devanagari',sans-serif" }}>
+                <span style={{ color:"#E65100", fontWeight:700, flexShrink:0 }}>•</span>
+                <span>{w}</span>
+              </p>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* TABS */}
+      <div style={{ background:"#fff", borderBottom:"1px solid #E0E0E0", overflowX:"auto" }}>
+        <div style={{ display:"flex", maxWidth:760, marginInline:"auto", padding:"0 8px" }}>
+          {categories.map(c => (
+            <button key={c.id} onClick={() => { setActiveCategory(c.id); setExpanded(null); }} style={{
+              padding:"16px 16px", border:"none", background:"none", cursor:"pointer",
+              fontSize:"clamp(13px,2.8vw,16px)", fontWeight: activeCategory===c.id ? 800 : 500,
+              color: activeCategory===c.id ? c.color : "#888",
+              borderBottom: activeCategory===c.id ? `4px solid ${c.color}` : "4px solid transparent",
+              whiteSpace:"nowrap", transition:"all 0.2s",
+              fontFamily:"'Noto Sans Devanagari',sans-serif",
+            }}>
+              {c.icon} {c.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* EXERCISES */}
+      <div style={{ maxWidth:760, marginInline:"auto", padding:"28px 18px" }}>
+        <div style={{ background:cat.bg, borderLeft:`5px solid ${cat.color}`, padding:"14px 18px", borderRadius:"0 10px 10px 0", marginBottom:24 }}>
+          <p style={{ margin:0, fontSize:17, color:cat.color, fontWeight:700, fontFamily:"'Noto Sans Devanagari',sans-serif" }}>
+            {cat.icon} {cat.description}
+          </p>
+        </div>
+
+        <div style={{ display:"flex", flexDirection:"column", gap:16 }}>
+          {cat.exercises.map((ex, idx) => {
+            const isOpen = expanded === idx;
+            return (
+              <div key={idx} style={{
+                background:"#fff",
+                border:`1px solid ${isOpen ? cat.color : "#E8E8E8"}`,
+                borderRadius:14, overflow:"hidden",
+                boxShadow: isOpen ? `0 4px 24px ${cat.color}25` : "0 2px 6px rgba(0,0,0,0.06)",
+                transition:"all 0.3s",
+              }}>
+                <button onClick={() => setExpanded(isOpen ? null : idx)} style={{
+                  width:"100%", textAlign:"left", background:"none", border:"none",
+                  cursor:"pointer", padding:"20px 22px", display:"flex",
+                  justifyContent:"space-between", alignItems:"flex-start", gap:14,
+                }}>
+                  <div style={{ flex:1 }}>
+                    <div style={{ display:"flex", alignItems:"center", gap:10, flexWrap:"wrap" }}>
+                      <h3 style={{ margin:0, fontSize:"clamp(17px,3.5vw,21px)", fontWeight:800, color:"#1A1A1A", lineHeight:1.3 }}>
+                        {ex.name}
+                      </h3>
+                      {ex.reverse && (
+                        <span style={{ fontSize:12, background:"#E8F5E9", color:"#2E7D32", padding:"3px 10px", borderRadius:12, fontFamily:"'Noto Sans Devanagari',sans-serif", fontWeight:700 }}>
+                          नुकसान उलटता है ✓
+                        </span>
+                      )}
+                    </div>
+                    <p style={{ margin:"4px 0 0", fontSize:14, color:cat.color, fontWeight:600, fontFamily:"sans-serif", letterSpacing:0.2 }}>
+                      {ex.hindiName}
+                    </p>
+                    <p style={{ margin:"5px 0 0", fontSize:15, color:"#555", lineHeight:1.5, fontFamily:"'Noto Sans Devanagari',sans-serif" }}>
+                      {ex.benefit}
+                    </p>
+                  </div>
+                  <div style={{ display:"flex", flexDirection:"column", alignItems:"flex-end", gap:6, flexShrink:0 }}>
+                    <div style={{
+                      width:34, height:34, borderRadius:"50%",
+                      background: isOpen ? cat.color : cat.bg,
+                      display:"flex", alignItems:"center", justifyContent:"center",
+                      transition:"all 0.3s", fontSize:20,
+                    }}>
+                      <span style={{ color: isOpen ? "#fff" : cat.color, fontWeight:700, lineHeight:1 }}>
+                        {isOpen ? "−" : "+"}
+                      </span>
+                    </div>
+                    <div style={{ background:"#FF0000", borderRadius:5, padding:"3px 8px" }}>
+                      <span style={{ color:"#fff", fontSize:11, fontFamily:"sans-serif", fontWeight:700 }}>▶ हिं</span>
+                    </div>
+                  </div>
+                </button>
+
+                {isOpen && (
+                  <div style={{ padding:"0 22px 24px", borderTop:`1px solid ${cat.bg}` }}>
+                    <p style={{ fontSize:14, fontWeight:800, color:cat.color, margin:"16px 0 10px", textTransform:"uppercase", letterSpacing:1.5, fontFamily:"'Noto Sans Devanagari',sans-serif" }}>
+                      चरण-दर-चरण निर्देश
+                    </p>
+                    <ol style={{ margin:"0 0 18px", paddingLeft:24 }}>
+                      {ex.steps.map((step,si) => (
+                        <li key={si} style={{ fontSize:16, color:"#333", marginBottom:10, lineHeight:1.75, fontFamily:"'Noto Sans Devanagari',sans-serif" }}>
+                          {step}
+                        </li>
+                      ))}
+                    </ol>
+                    <div style={{ display:"flex", gap:12, flexWrap:"wrap", marginBottom:14 }}>
+                      <div style={{ background:cat.bg, padding:"8px 16px", borderRadius:10 }}>
+                        <span style={{ fontSize:14, color:cat.color, fontWeight:700, fontFamily:"'Noto Sans Devanagari',sans-serif" }}>🔁 दोहराव: </span>
+                        <span style={{ fontSize:14, color:"#333", fontFamily:"'Noto Sans Devanagari',sans-serif" }}>{ex.reps}</span>
+                      </div>
+                      <div style={{ background:cat.bg, padding:"8px 16px", borderRadius:10 }}>
+                        <span style={{ fontSize:14, color:cat.color, fontWeight:700, fontFamily:"'Noto Sans Devanagari',sans-serif" }}>📅 कितनी बार: </span>
+                        <span style={{ fontSize:14, color:"#333", fontFamily:"'Noto Sans Devanagari',sans-serif" }}>{ex.frequency}</span>
+                      </div>
+                    </div>
+                    <div style={{ background:"#FFFDE7", border:"1px solid #FFE082", borderRadius:10, padding:"12px 16px" }}>
+                      <span style={{ fontSize:15, color:"#5D4037", lineHeight:1.6, fontFamily:"'Noto Sans Devanagari',sans-serif" }}>
+                        💡 <strong>उपयोगी सुझाव:</strong> {ex.tip}
+                      </span>
+                    </div>
+                    <YouTubeCard exercise={ex} catColor={cat.color} />
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* DAILY ROUTINE */}
+      <div style={{ background:"#1B5E4F", color:"#fff", padding:"36px 22px" }}>
+        <div style={{ maxWidth:760, marginInline:"auto" }}>
+          <h2 style={{ fontSize:"clamp(20px,4.5vw,28px)", margin:"0 0 24px", textAlign:"center", fontFamily:"'Noto Serif Devanagari',serif" }}>
+            🌅 80+ बुजुर्गों के लिए सुझाई गई दैनिक दिनचर्या
+          </h2>
+          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))", gap:16 }}>
+            {[
+              { time:"सुबह (7–8 बजे)", emoji:"🌄", items:["टखने की पम्पिंग (2 मिनट)","जगह पर मार्च (2 मिनट)","पवनमुक्तासन (5 मिनट)","हल्दी वाला दूध या गर्म पानी"] },
+              { time:"मध्य सुबह", emoji:"☀️", items:["घुटना सीधा करना","एड़ी खिसकाना","दीवार के सहारे बैठना","5 मिनट की सैर"] },
+              { time:"दोपहर", emoji:"🌤️", items:["तेल से घुटने की मालिश","पैर बगल में उठाना","पंजों के बल उठना","जरूरत हो तो गर्म सिकाई"] },
+              { time:"शाम (6–7 बजे)", emoji:"🌙", items:["विपरीत करणी (10 मिनट)","ताड़ासन","घुटना घुमाना","सोने से पहले हल्दी वाला दूध"] },
+            ].map((slot,i) => (
+              <div key={i} style={{ background:"rgba(255,255,255,0.1)", borderRadius:12, padding:16 }}>
+                <p style={{ margin:"0 0 8px", fontWeight:800, fontSize:16, fontFamily:"'Noto Sans Devanagari',sans-serif" }}>{slot.emoji} {slot.time}</p>
+                <ul style={{ margin:0, paddingLeft:18 }}>
+                  {slot.items.map((item,j) => (
+                    <li key={j} style={{ fontSize:14, color:"#B2E0D9", marginBottom:5, lineHeight:1.5, fontFamily:"'Noto Sans Devanagari',sans-serif" }}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          {/* YOUTUBE CHANNELS */}
+          <div style={{ marginTop:30, background:"rgba(0,0,0,0.25)", borderRadius:14, padding:20, border:"1px solid rgba(255,255,255,0.1)" }}>
+            <h3 style={{ margin:"0 0 8px", fontSize:18, display:"flex", alignItems:"center", gap:10, fontFamily:"'Noto Serif Devanagari',serif" }}>
+              <YTIcon /> सुझाए गए हिंदी YouTube चैनल
+            </h3>
+            <p style={{ margin:"0 0 14px", fontSize:15, color:"#99d0c8", fontFamily:"'Noto Sans Devanagari',sans-serif" }}>
+              इन भरोसेमंद चैनलों से सर्वश्रेष्ठ हिंदी वीडियो खोजने के लिए क्लिक करें:
+            </p>
+            <div style={{ display:"flex", flexWrap:"wrap", gap:10 }}>
+              {[
+                { name:"योग साधना (रामदेव)", query:"Swami Ramdev ghutne ka dard yoga Hindi budhape" },
+                { name:"The Yoga Institute (डॉ. हंसाजी)", query:"Yoga Institute Hindi Dr Hansaji knee pain relief yoga" },
+                { name:"Physio Mantra हिंदी", query:"physio mantra Hindi ghutne dard exercise budhapa" },
+                { name:"Fit Tuber हिंदी", query:"fit tuber Hindi knee pain natural treatment elderly" },
+                { name:"NirogKaya", query:"NirogKaya Hindi ghutne dard yoga exercise budhapa" },
+                { name:"BeerBiceps हिंदी", query:"beerbiceps Hindi ghutne dard senior yoga exercise" },
+              ].map((ch,i) => (
+                <button key={i}
+                  onClick={() => window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(ch.query)}&hl=hi`,"_blank")}
+                  style={{ background:"#FF0000", color:"#fff", border:"none", padding:"9px 16px", borderRadius:24, fontSize:14, cursor:"pointer", fontFamily:"'Noto Sans Devanagari',sans-serif", fontWeight:700, display:"flex", alignItems:"center", gap:6 }}>
+                  <span style={{ fontSize:11 }}>▶</span> {ch.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* FOOTER */}
+      <div style={{ textAlign:"center", padding:"22px 18px", background:"#F5F5F0", borderTop:"1px solid #E0E0DC" }}>
+        <p style={{ margin:0, fontSize:14, color:"#888", lineHeight:1.7, fontFamily:"'Noto Sans Devanagari',sans-serif" }}>
+          यह मार्गदर्शिका केवल शैक्षिक उद्देश्यों के लिए है। कोई भी नया व्यायाम शुरू करने से पहले अपने चिकित्सक या फिजियोथेरेपिस्ट से अवश्य परामर्श लें।
+        </p>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
